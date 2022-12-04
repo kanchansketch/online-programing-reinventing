@@ -1,5 +1,6 @@
 package in.reinventing.main.service;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.io.*;
@@ -7,6 +8,7 @@ import java.util.UUID;
 
 @Service
 public class CompilingService {
+
     public String compileJava(String codeJava,String inputs,String extention1){
         String result = "";
         File myObj = null;
@@ -44,12 +46,12 @@ public class CompilingService {
                 if(result.trim().equalsIgnoreCase("")){
                     command_c = new String[]{"./a"};
                 }else{
+                    int re=proc.waitFor();
+                    System.out.println("Exit with status code "+re);
                     if (myObj != null) {
                         System.out.println("file deleted = " + myObj.getAbsolutePath());
                         myObj.delete();
                     }
-                    int re=proc.waitFor();
-                    System.out.println("Exit with status code "+re);
                     return result;
                 }
             }
@@ -104,5 +106,6 @@ public class CompilingService {
 
         return responseLine;
     }
+
 
 }
