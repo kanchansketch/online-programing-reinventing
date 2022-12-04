@@ -18,6 +18,9 @@ public class CompilingService {
             extention="py";
             command="python";
         }else if(extention1.equalsIgnoreCase("c")){
+           if(inputs.trim()==""){
+               inputs="0";
+           }
             extention="c";
             command="gcc";
         }
